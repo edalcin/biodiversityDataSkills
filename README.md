@@ -551,7 +551,7 @@ Each finding has a stable check ID (`IPT-*`, `RES-*`, `GBIF-*`, `AUTH-*`, `LOG-*
 
 ## floraFungaBR
 
-This skill answers questions about the plants, algae and fungi of Brazil through the public web service of the [Flora e Funga do Brasil](https://servicos.jbrj.gov.br/v2/flora/) (Jardim Botânico do Rio de Janeiro). It validates scientific names, tells accepted names from synonyms (following a synonym to its accepted name), suggests close spellings, and returns the associated data: distribution by state, endemism, phytogeographic domains, life form, habitat, vegetation type, vernacular names, synonym relationships and vouchers. It uses the web service only — no local copy of the checklist.
+This skill answers questions about the plants, algae and fungi of Brazil through the public web service of the [Flora e Funga do Brasil](https://servicos.jbrj.gov.br/v2/flora/) (Jardim Botânico do Rio de Janeiro). It validates scientific names, tells accepted names from synonyms (following a synonym to its accepted name), suggests close spellings, and returns the associated data: distribution by state, endemism, phytogeographic domains, life form, habitat, vegetation type, vernacular names, synonym relationships and vouchers. It uses the web service only — no local copy of the checklist. Skill page: [skills.sh/edalcin/biodiversitydataskills/flora-funga-br](https://www.skills.sh/edalcin/biodiversitydataskills/flora-funga-br).
 
 ### Setup
 
@@ -576,7 +576,7 @@ python floraFungaBR/scripts/flora_br.py family Cyatheaceae --endemic --uf PR
 python floraFungaBR/scripts/flora_br.py genus Ocotea --domain "Mata Atlântica" --yes
 ```
 
-Each result carries a `matchType` (`exact`, `ambiguous`, `outside_checklist`, `suggestion`, `not_found`) and a `taxonomicStatus` (`accepted`, `synonym`, `unresolved`); suggestions are never applied automatically. Distribution filters cost one call per accepted species (4 concurrent); above 300 species the script asks for `--yes`. Exit codes: `0` done, `1` web service unavailable, `2` usage/input error.
+Each result carries a `matchType` (`exact`, `ambiguous`, `outside_checklist`, `suggestion`, `not_found`), a `taxonomicStatus` (`accepted`, `synonym`, `unresolved`) and `warnings` (`author_mismatch`, `homonyms_converge`, `hybrid_spelling_variant`, `accepted_unresolved`). An `ambiguous` result lists every competing record with its Reflora link; suggestions are never applied automatically. Distribution filters cost one call per accepted species (4 concurrent); above 300 species the script asks for `--yes`. Exit codes: `0` done, `1` web service unavailable, `2` usage/input error.
 
 ### Reference files
 

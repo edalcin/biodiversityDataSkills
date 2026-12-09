@@ -24,7 +24,7 @@
 | Value | Meaning | Answer as |
 |---|---|---|
 | `exact` | one checklist record with the same canonical name (author breaks homonym ties), or homonyms that all lead to the same accepted name | found |
-| `ambiguous` | homonyms (same canonical name, different authors) leading to different accepted names | ask which author |
+| `ambiguous` | competing records leading to different accepted names: homonyms (same canonical name, different authors) or hybrid spelling variants (with and without `×`, warning `hybrid_spelling_variant`) | ask which author (homonyms) or which spelling (hybrid variants) |
 | `outside_checklist` | known to the JBRJ name system (`/flora/url`) but absent from the checklist view | exists, no status |
 | `suggestion` | nothing found; close spellings exist | "did you mean…?" — never applied |
 | `not_found` | nothing found, no close spelling | not in the Flora e Funga do Brasil |

@@ -50,7 +50,7 @@ Other values kept verbatim:
 
 | Field | Values seen | Meaning |
 |---|---|---|
-| `nomenclaturalstatus` | `NOME_CORRETO`, `NOME_LEGITIMO_MAS_INCORRETO`, `NOME_APLICACAO_INCERTA`, … | nomenclatural status (Darwin Core `nomenclaturalStatus`) |
+| `nomenclaturalstatus` | `NOME_CORRETO` (correct name), `NOME_LEGITIMO_MAS_INCORRETO` (legitimate but not the correct name for the taxon), `NOME_ILEGITIMO` (illegitimate), `NOME_APLICACAO_INCERTA` (uncertain application), `NOME_MAL_APLICADO` (misapplied: Brazilian records under this name belong to other taxa; no accepted name is given, so each record needs re-identification), … | nomenclatural status (Darwin Core `nomenclaturalStatus`); explains why a name is `unresolved` |
 | `endemism` | `Endemica`, `Não endemica` | endemic to Brazil or not — not endemism to a domain or state |
 | `establishmentMeans` | `Nativa`, `Exótica`, … | Darwin Core `establishmentMeans` |
 | `phytogeographicDomain` | `Amazônia`, `Caatinga`, `Cerrado`, `Mata Atlântica`, `Pampa`, `Pantanal` | Brazilian phytogeographic domains |

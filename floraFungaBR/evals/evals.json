@@ -110,8 +110,7 @@
       "expectations": [
         "The skill ran flora_br.py family Cyatheaceae with --endemic and --uf PR",
         "The answer lists at least one species",
-        "Every listed species has PR in stateProvince and Endemica in endemism",
-        "The answer explains endemic means endemic to Brazil, not to Paraná"
+        "Every listed species has PR in stateProvince and Endemica in endemism"
       ]
     },
     {

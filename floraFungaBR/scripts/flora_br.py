@@ -365,7 +365,8 @@ def _candidate(t):
             "authorship": t.get("scientificnameauthorship"),
             "taxonomicStatus": STATUS_MAP.get(t.get("taxonomicstatus"), "unresolved"),
             "acceptedNameUsage": t.get("acceptednameusage"),
-            "acceptedNameUsageID": t.get("acceptednameusageid")}
+            "acceptedNameUsageID": t.get("acceptednameusageid"),
+            "references": t.get("references")}
 
 
 def follow_accepted(t):

@@ -16,7 +16,7 @@
 | `dataFrom` | `self` or `accepted` — whose record `data` describes |
 | `data` | flattened blocks: `endemism`, `phytogeographicDomain`, `stateProvince`, `establishmentMeans`, `lifeForm`, `habitat`, `vegetationType`, `vernacularName`, `references`, `relationships`, `vouchers` |
 | `warnings` | `author_mismatch`, `homonyms_converge`, `hybrid_spelling_variant`, `accepted_unresolved` |
-| `candidates` | for `ambiguous`: every homonym with authorship, status and accepted name |
+| `candidates` | for `ambiguous`: every competing record with taxonID, authorship, status, accepted name and Reflora link |
 | `suggestions` | for `suggestion`: up to 3 close spellings from the Flora |
 
 ### `matchType`

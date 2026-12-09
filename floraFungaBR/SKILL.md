@@ -67,8 +67,10 @@ status (CNCFlora) and no herbarium lookup; say so when asked.
      say so.
    - `exact` + `unresolved`: the checklist gives the name no status (e.g. name
      of uncertain application); report it as unresolved, never as accepted.
-   - `ambiguous`: list every candidate with its authorship and accepted name,
-     and ask which author the user means.
+   - `ambiguous`: list every candidate with its authorship, accepted name and
+     Reflora link, and ask which one the user means — by author for
+     homonyms, by spelling when the warning is `hybrid_spelling_variant`
+     (same author, spelt with and without `×`).
    - `outside_checklist`: the name exists in the JBRJ name system but is not in
      the checklist; give the Reflora link, no status.
    - `suggestion`: the name was not found; offer `suggestions` as possible

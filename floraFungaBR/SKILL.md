@@ -75,7 +75,9 @@ status (CNCFlora) and no herbarium lookup; say so when asked.
      spellings and let the user confirm. Never treat a suggestion as a match.
    - `not_found`: not in the Flora e Funga do Brasil.
    - Mention every entry in `warnings` (`author_mismatch`, `homonyms_converge`,
-     `accepted_unresolved`).
+     `hybrid_spelling_variant`, `accepted_unresolved`). With
+     `hybrid_spelling_variant`, say the checklist lists the name both with and
+     without the hybrid sign, with different statuses.
    - Quote API values verbatim where they carry meaning (`Endemica`,
      `Não endemica`, domain names) and cite the Reflora link (`references`).
 

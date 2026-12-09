@@ -283,6 +283,15 @@ def resolve(raw):
         return _resolve_one_word(res, canonical, authorship)
 
     items = [it for it in api_taxon(canonical) if canonical_of(_taxon(it).get("scientificname")) == canonical]
+    if "×" in canonical:
+        # The checklist can hold the same taxon spelt with and without the hybrid sign
+        # (Citrus ×sinensis, a synonym, and Citrus sinensis, accepted). A user who typed
+        # "x" may mean either, so both spellings compete like homonyms.
+        plain = canonical.replace("×", "")
+        variants = [it for it in api_taxon(plain) if canonical_of(_taxon(it).get("scientificname")) == plain]
+        if variants:
+            res["warnings"].append("hybrid_spelling_variant")
+            items += variants
     if items:
         return _resolve_items(res, items, authorship)
 

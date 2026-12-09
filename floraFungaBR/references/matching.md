@@ -40,6 +40,17 @@ with every candidate (e.g. `Ocotea umbrosa` Mart. ex Nees -> *Ocotea
 tabacifolia*; `Ocotea umbrosa` Kunth -> *Damburneya umbrosa*). The script never
 picks one because it is accepted.
 
+## 4b. Hybrid spelling variants
+
+The checklist can hold one taxon spelt with and without the hybrid sign:
+`Citrus ×sinensis` (L.) Osbeck is a `SINONIMO` of *Citrus ×aurantium* L.,
+while `Citrus sinensis` (L.) Osbeck is `NOME_ACEITO`. When the input carries a
+hybrid sign (`×`, or `x` normalised to it), the script also queries the
+spelling without it and lets both compete as in step 4, adding warning
+`hybrid_spelling_variant`; diverging accepted names give `ambiguous`. Input
+without a hybrid sign is not checked for a `×` spelling (that would double
+every lookup).
+
 ## 5. Synonyms
 
 A `SINONIMO` record carries `acceptednameusage` + `acceptednameusageid`. The

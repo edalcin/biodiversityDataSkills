@@ -39,12 +39,13 @@
     {
       "id": 4,
       "prompt": "Verifique o nome Citrus x sinensis na Flora do Brasil.",
-      "expected_output": "Normalizado para Citrus ×sinensis; sinônimo de Citrus ×aurantium L.",
+      "expected_output": "Normalizado para Citrus ×sinensis; ambíguo: Citrus ×sinensis (sinônimo de Citrus ×aurantium L.) e Citrus sinensis (aceito) competem; pergunta qual grafia/conceito o usuário quer.",
       "files": [],
       "expectations": [
         "normalizedName is Citrus ×sinensis",
-        "taxonomicStatus is synonym and taxonID is 419",
-        "The answer gives Citrus ×aurantium L. as the accepted name"
+        "matchType is ambiguous with warning hybrid_spelling_variant",
+        "The answer lists Citrus ×sinensis (L.) Osbeck as a synonym of Citrus ×aurantium L. and Citrus sinensis (L.) Osbeck as accepted",
+        "The answer explains the checklist holds both spellings with different statuses and asks the user which one is meant"
       ]
     },
     {
@@ -117,7 +118,9 @@
       "id": 11,
       "prompt": "Valide os nomes da planilha evals/files/lote.csv contra a Flora e Funga do Brasil.",
       "expected_output": "Arquivo lote_floraFungaBR.csv com colunas fb_*, resumo por matchType e destaque das linhas que exigem atenção.",
-      "files": ["evals/files/lote.csv"],
+      "files": [
+        "evals/files/lote.csv"
+      ],
       "expectations": [
         "The skill ran flora_br.py validate on the file",
         "An output file lote_floraFungaBR.csv exists with the original columns followed by fb_normalizedName, fb_matchType, fb_taxonID, fb_scientificName, fb_taxonomicStatus",

@@ -15,7 +15,7 @@
 | `accepted` | for a synonym: the accepted record, fetched once |
 | `dataFrom` | `self` or `accepted` — whose record `data` describes |
 | `data` | flattened blocks: `endemism`, `phytogeographicDomain`, `stateProvince`, `establishmentMeans`, `lifeForm`, `habitat`, `vegetationType`, `vernacularName`, `references`, `relationships`, `vouchers` |
-| `warnings` | `author_mismatch`, `homonyms_converge`, `accepted_unresolved` |
+| `warnings` | `author_mismatch`, `homonyms_converge`, `hybrid_spelling_variant`, `accepted_unresolved` |
 | `candidates` | for `ambiguous`: every homonym with authorship, status and accepted name |
 | `suggestions` | for `suggestion`: up to 3 close spellings from the Flora |
 
@@ -35,6 +35,7 @@
 |---|---|
 | `author_mismatch` | the authorship given does not match the record's; the name still matched on its canonical part |
 | `homonyms_converge` | several records share the name but all lead to the same accepted name |
+| `hybrid_spelling_variant` | the input had a hybrid sign and records spelt without it were also considered (the checklist may list both spellings with different statuses) |
 | `accepted_unresolved` | a synonym whose accepted record could not be fetched, or is itself not accepted; `data` is empty |
 
 ## Status and value translation

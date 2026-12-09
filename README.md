@@ -15,6 +15,7 @@ npx skills add https://github.com/edalcin/biodiversityDataSkills --skill grist-m
 npx skills add https://github.com/edalcin/biodiversityDataSkills --skill DataProvenance
 npx skills add https://github.com/edalcin/biodiversityDataSkills --skill iczn
 npx skills add https://github.com/edalcin/biodiversityDataSkills --skill ipt
+npx skills add https://github.com/edalcin/biodiversityDataSkills --skill floraFungaBR
 ```
 
 Or install every skill in the repo at once:
@@ -36,6 +37,7 @@ Each skill has its own Python dependencies — see that skill's **Setup** sectio
 | [DataProvenance](./DataProvenance/) | Reference knowledge for the [W3C PROV](https://www.w3.org/TR/prov-overview/) standard — PROV-DM, PROV-O (RDF), PROV-N (notation), PROV-XML, for documenting dataset lineage | none (pure reference) |
 | [iczn](./iczn/) | Reference knowledge for the [International Code of Zoological Nomenclature](https://code.iczn.org/) — availability, priority, homonymy, typification, ZooBank/electronic publication, and a name/taxon/act data model for taxonomic databases | none (pure reference) |
 | [ipt](./ipt/) | Check, report and fix the health of [GBIF IPT](https://github.com/gbif/ipt) instances and their published resources — endpoints, administration, publishing, versions, and all gbif/ipt issues distilled into troubleshooting tables | none (Python stdlib) |
+| [floraFungaBR](./floraFungaBR/) | Validate plant, alga and fungus names against the official [Flora e Funga do Brasil](https://floradobrasil.jbrj.gov.br/) checklist (accepted vs synonym, close spellings), fetch distribution/endemism/domains, list species of a family or genus with filters, and annotate whole CSV/XLSX name lists | none (Python stdlib; `openpyxl` optional for .xlsx) |
 
 ## Skills Interoperability
 
@@ -57,6 +59,8 @@ The two skills complement each other. Darwin Core defines **what fields** a biod
 | Map ICZN nomenclatural concepts to Darwin Core `nomenclaturalStatus`/`taxonomicStatus` | iczn + darwin-core |
 | Audit an IPT instance and its datasets against the GBIF Registry, and republish a failed resource | ipt (`ipt_health.py check` / `publish`) |
 | Validate a DwC-A downloaded from an IPT `archive.do` URL | ipt + darwin-core (`validate.py`) |
+| Check whether a Brazilian plant/fungus name is accepted or a synonym, and where it occurs | floraFungaBR (`flora_br.py name`) |
+| Validate the `scientificName` column of a spreadsheet against the Flora e Funga do Brasil | biohousekeeper + floraFungaBR (`flora_br.py validate`) |
 
 ---
 
@@ -542,6 +546,46 @@ Each finding has a stable check ID (`IPT-*`, `RES-*`, `GBIF-*`, `AUTH-*`, `LOG-*
 | `references/releases.md` | Version history and upgrade rules |
 | `references/known-issues.md` | Troubleshooting tables from all gbif/ipt issues |
 | `references/issues-index.tsv` | Index of all gbif/ipt issues |
+
+---
+
+## floraFungaBR
+
+This skill answers questions about the plants, algae and fungi of Brazil through the public web service of the [Flora e Funga do Brasil](https://servicos.jbrj.gov.br/v2/flora/) (Jardim Botânico do Rio de Janeiro). It validates scientific names, tells accepted names from synonyms (following a synonym to its accepted name), suggests close spellings, and returns the associated data: distribution by state, endemism, phytogeographic domains, life form, habitat, vegetation type, vernacular names, synonym relationships and vouchers. It uses the web service only — no local copy of the checklist.
+
+### Setup
+
+Python 3.9+, standard library only. Reading or writing `.xlsx` needs `openpyxl`:
+
+```bash
+pip install -r floraFungaBR/requirements.txt
+```
+
+### Script
+
+```bash
+# One name: status, accepted name, distribution, profile, vernacular names...
+python floraFungaBR/scripts/flora_br.py name "Caesalpinia echinata"
+python floraFungaBR/scripts/flora_br.py name "Ocotea umbrosa Kunth" --format table
+
+# Batch: writes lista_floraFungaBR.csv with appended fb_* columns
+python floraFungaBR/scripts/flora_br.py validate lista.csv [--column nome] [--full] [-o out.csv]
+
+# Species of a family or genus, with filters
+python floraFungaBR/scripts/flora_br.py family Cyatheaceae --endemic --uf PR
+python floraFungaBR/scripts/flora_br.py genus Ocotea --domain "Mata Atlântica" --yes
+```
+
+Each result carries a `matchType` (`exact`, `ambiguous`, `outside_checklist`, `suggestion`, `not_found`) and a `taxonomicStatus` (`accepted`, `synonym`, `unresolved`); suggestions are never applied automatically. Distribution filters cost one call per accepted species (4 concurrent); above 300 species the script asks for `--yes`. Exit codes: `0` done, `1` web service unavailable, `2` usage/input error.
+
+### Reference files
+
+| File | Content |
+|---|---|
+| `references/output.md` | JSON fields, `fb_*` batch columns, status/value translation (API, Darwin Core, Portuguese) |
+| `references/matching.md` | Normalisation, authorship, homonyms, synonyms, fallbacks and suggestions |
+| `references/api.md` | Endpoints, speeds and quirks of the web service |
+| `evals/evals.json` | 11 eval cases (skill-creator format) |
 
 ---
 

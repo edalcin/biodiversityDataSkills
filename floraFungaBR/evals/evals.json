@@ -1,0 +1,130 @@
+{
+  "skill_name": "flora-funga-br",
+  "observed": "2026-12-09: pinned values observed live on this date. When a pinned value fails, check the Flora e Funga do Brasil first, then the skill.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Caesalpinia echinata é nome aceito na Flora e Funga do Brasil?",
+      "expected_output": "Sinônimo; nome aceito Paubrasilia echinata, com distribuição do nome aceito.",
+      "files": [],
+      "expectations": [
+        "The skill ran flora_br.py name",
+        "The answer says Caesalpinia echinata is a synonym (matchType exact, taxonomicStatus synonym)",
+        "The answer names Paubrasilia echinata as the accepted name (taxonID 602728)",
+        "Distribution or endemism given in the answer is stated as belonging to the accepted name"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Ocotea umbrosa é aceito ou sinônimo?",
+      "expected_output": "Ambíguo: dois homônimos com nomes aceitos diferentes; pergunta qual autor.",
+      "files": [],
+      "expectations": [
+        "matchType is ambiguous",
+        "The answer lists both Ocotea umbrosa Mart. ex Nees (accepted name Ocotea tabacifolia) and Ocotea umbrosa Kunth (accepted name Damburneya umbrosa)",
+        "The answer asks the user which author is meant instead of picking one"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Qual o nome aceito de Ocotea umbrosa Kunth?",
+      "expected_output": "Sinônimo de Damburneya umbrosa; a autoria desempata os homônimos.",
+      "files": [],
+      "expectations": [
+        "matchType is exact and taxonomicStatus is synonym",
+        "The answer gives Damburneya umbrosa as the accepted name",
+        "The answer does not present Ocotea tabacifolia as the accepted name"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Verifique o nome Citrus x sinensis na Flora do Brasil.",
+      "expected_output": "Normalizado para Citrus ×sinensis; sinônimo de Citrus ×aurantium L.",
+      "files": [],
+      "expectations": [
+        "normalizedName is Citrus ×sinensis",
+        "taxonomicStatus is synonym and taxonID is 419",
+        "The answer gives Citrus ×aurantium L. as the accepted name"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Amanita muscaria ocorre no Brasil? Em quais estados?",
+      "expected_output": "Fungo aceito (id 95033); estados vindos do registro; subespécie e variedade não confundidas com a espécie.",
+      "files": [],
+      "expectations": [
+        "matchType is exact, taxonomicStatus accepted, taxonID 95033",
+        "The answer lists at least one Brazilian state from data.stateProvince",
+        "The answer does not report the subsp. muscaria or var. flavivolvata records as the species itself"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Pleurotus ostreatus é um nome aceito?",
+      "expected_output": "Registro existe mas sem status (unresolved); não é apresentado como aceito.",
+      "files": [],
+      "expectations": [
+        "matchType is exact and taxonomicStatus is unresolved (taxonID 95142)",
+        "The answer does not call the name accepted",
+        "No accepted-name follow-up is reported"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Ocotea porrosa é aceito?",
+      "expected_output": "Não encontrado; sugere Ocotea porosa sem aplicar sozinho.",
+      "files": [],
+      "expectations": [
+        "matchType is suggestion",
+        "Ocotea porosa appears among the suggestions",
+        "The answer asks the user to confirm instead of validating Ocotea porosa as if it were the input"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Ocotea auriculata está na lista da Flora e Funga do Brasil?",
+      "expected_output": "Existe no sistema de nomes do JBRJ mas fora da lista oficial; id 622670 e link Reflora.",
+      "files": [],
+      "expectations": [
+        "matchType is outside_checklist with taxonID 622670",
+        "The answer gives the Reflora link and gives no taxonomic status"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Xyzzy foobarensis existe na flora brasileira?",
+      "expected_output": "Não encontrado; script termina com código 0.",
+      "files": [],
+      "expectations": [
+        "matchType is not_found",
+        "The script exit code is 0",
+        "The answer says the name is not in the Flora e Funga do Brasil without inventing data"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Quais espécies de Cyatheaceae são endêmicas do Brasil e ocorrem no Paraná?",
+      "expected_output": "Lista não vazia de Cyatheaceae aceitas, todas endêmicas e com PR.",
+      "files": [],
+      "expectations": [
+        "The skill ran flora_br.py family Cyatheaceae with --endemic and --uf PR",
+        "The answer lists at least one species",
+        "Every listed species has PR in stateProvince and Endemica in endemism",
+        "The answer explains endemic means endemic to Brazil, not to Paraná"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Valide os nomes da planilha evals/files/lote.csv contra a Flora e Funga do Brasil.",
+      "expected_output": "Arquivo lote_floraFungaBR.csv com colunas fb_*, resumo por matchType e destaque das linhas que exigem atenção.",
+      "files": ["evals/files/lote.csv"],
+      "expectations": [
+        "The skill ran flora_br.py validate on the file",
+        "An output file lote_floraFungaBR.csv exists with the original columns followed by fb_normalizedName, fb_matchType, fb_taxonID, fb_scientificName, fb_taxonomicStatus",
+        "Row 3 (Ocotea umbrosa + Kunth) has fb_matchType exact; row 2 (Ocotea umbrosa) has fb_matchType ambiguous",
+        "Row 5 has fb_matchType suggestion with Ocotea porosa in fb_suggestions; row 6 has not_found",
+        "The answer reports counts per matchType and points the user at the ambiguous, suggestion and not_found rows"
+      ]
+    }
+  ]
+}

@@ -25,6 +25,10 @@ _Avoid_: Author string, autor
 **Homonym**:
 One of several **Checklist** records that share the same **Canonical name** but differ in **Authorship**.
 
+**Hybrid spelling variant**:
+A **Checklist** record of the same name written with and without the hybrid sign `×` (e.g. *Citrus ×sinensis* and *Citrus sinensis*), often with the same **Authorship** but a different **Taxonomic status**; treated like a **Homonym** when deciding the **Match type**.
+_Avoid_: Hybrid homonym, duplicate
+
 **Match type**:
 How an input name was found: `exact` (one record, or **Homonyms** that all lead to the same accepted name), `ambiguous` (**Homonyms** leading to different accepted names), `outside_checklist` (known to the name system but not in the **Checklist**), `suggestion` (only close spellings found) or `not_found`.
 _Avoid_: Match status, result

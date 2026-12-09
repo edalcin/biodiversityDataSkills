@@ -15,7 +15,7 @@ npx skills add https://github.com/edalcin/biodiversityDataSkills --skill grist-m
 npx skills add https://github.com/edalcin/biodiversityDataSkills --skill DataProvenance
 npx skills add https://github.com/edalcin/biodiversityDataSkills --skill iczn
 npx skills add https://github.com/edalcin/biodiversityDataSkills --skill ipt
-npx skills add https://github.com/edalcin/biodiversityDataSkills --skill floraFungaBR
+npx skills add https://github.com/edalcin/biodiversityDataSkills --skill flora-funga-br
 ```
 
 Or install every skill in the repo at once:

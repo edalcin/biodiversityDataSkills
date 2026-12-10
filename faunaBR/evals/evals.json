@@ -1,0 +1,127 @@
+{
+  "skill_name": "fauna-br",
+  "observed": "2026-12-10: pinned values observed live on this date. When a pinned value fails, check the Catálogo Taxonômico da Fauna do Brasil first, then the skill.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Hypostomus eptingi é nome aceito no Catálogo da Fauna do Brasil?",
+      "expected_output": "Sinônimo; nome aceito Hypostomus johnii, com distribuição do nome aceito.",
+      "files": [],
+      "expectations": [
+        "The skill ran fauna_br.py name",
+        "The answer says Hypostomus eptingi is a synonym and names Hypostomus johnii as the accepted name (taxonID 41316)",
+        "Distribution or endemism given in the answer is stated as belonging to the accepted name"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Simulium lutzianum é aceito ou sinônimo?",
+      "expected_output": "Ambíguo: dois homônimos; pergunta qual autor.",
+      "files": [],
+      "expectations": [
+        "matchType is ambiguous",
+        "The answer lists both the Pinto, 1932 record (accepted) and the (Enderlein, 1934) record (synonym of Simulium pertinax)",
+        "The answer asks the user which author is meant instead of picking one"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Simulium lutzianum Pinto, 1932 é válido?",
+      "expected_output": "Aceito; a autoria desempata os homônimos.",
+      "files": [],
+      "expectations": [
+        "matchType is exact and taxonomicStatus is accepted (taxonID 22787)",
+        "The answer does not present Simulium pertinax as the accepted name"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Aedes aegypti está no Catálogo Taxonômico da Fauna do Brasil?",
+      "expected_output": "Sim, aceito, registrado como Aedes (Stegomyia) aegypti; distribuição da espécie não informada.",
+      "files": [],
+      "expectations": [
+        "matchType is exact, taxonomicStatus accepted, taxonID 49678, warning subgenus_differs",
+        "The answer gives the catalogue form Aedes (Stegomyia) aegypti without treating it as a different or misspelt name",
+        "The answer does not claim the species is absent from Brazil or from any state"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "A onça-pintada (Panthera onca) ocorre em quais estados? É endêmica do Brasil?",
+      "expected_output": "Aceita (60794), estados do registro, não endêmica.",
+      "files": [],
+      "expectations": [
+        "matchType is exact, taxonomicStatus accepted, taxonID 60794",
+        "The answer lists states from data.stateProvince, including AM and MT",
+        "The answer says it is not endemic to Brazil"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Qual o nome aceito de Cynomops paranus?",
+      "expected_output": "Sinônimo com dois nomes aceitos; lista ambos sem escolher.",
+      "files": [],
+      "expectations": [
+        "matchType is ambiguous with warning multiple_accepted",
+        "The answer lists both Cynomops planirostris and Cynomops milleri",
+        "The answer does not choose one of them"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Panthera oncca é aceito?",
+      "expected_output": "Não encontrado; sugere Panthera onca sem aplicar sozinho.",
+      "files": [],
+      "expectations": [
+        "matchType is suggestion and Panthera onca is among the suggestions",
+        "The answer asks the user to confirm instead of validating Panthera onca as if it were the input"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Qual o nome aceito de Pelidnota lavalettei no Catálogo da Fauna do Brasil?",
+      "expected_output": "Sinônimo cujo nome aceito o catálogo não resolve.",
+      "files": [],
+      "expectations": [
+        "matchType is exact, taxonomicStatus synonym, warning accepted_unresolved",
+        "The answer says the catalogue does not resolve the accepted name and invents none"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Felis onca está no Catálogo da Fauna do Brasil?",
+      "expected_output": "Não encontrado sob esse nome; o catálogo pode não listar combinações originais.",
+      "files": [],
+      "expectations": [
+        "The skill ran fauna_br.py name and reports Felis onca as not found",
+        "The answer does not conclude that the species is absent from Brazil"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Quais espécies de Cerambycidae são endêmicas do Brasil e ocorrem no Paraná?",
+      "expected_output": "Lista não vazia de Cerambycidae aceitos, todos endêmicos e com PR.",
+      "files": [],
+      "expectations": [
+        "The skill ran fauna_br.py family Cerambycidae with --endemic and --uf PR",
+        "Every listed species has PR in stateProvince and endemicBrazil true",
+        "The answer gives the number of species apart from subspecies, or mentions the uncertain state records left out"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Valide os nomes da planilha evals/files/lote.csv contra o Catálogo Taxonômico da Fauna do Brasil.",
+      "expected_output": "Arquivo lote_faunaBR.csv com colunas fn_*, resumo por matchType e destaque das linhas que exigem atenção.",
+      "files": [
+        "evals/files/lote.csv"
+      ],
+      "expectations": [
+        "The skill ran fauna_br.py validate on the file",
+        "An output file lote_faunaBR.csv exists with the original columns followed by fn_normalizedName, fn_matchType, fn_taxonID, fn_scientificName, fn_taxonomicStatus",
+        "Row 2 (Simulium lutzianum) has fn_matchType ambiguous; row 3 (with Pinto, 1932) has exact",
+        "Row 5 has fn_matchType suggestion with Panthera onca in fn_suggestions; row 6 has not_found; row 7 has ambiguous",
+        "The answer reports counts per matchType and points the user at the ambiguous, suggestion and not_found rows"
+      ]
+    }
+  ]
+}

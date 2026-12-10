@@ -40,3 +40,18 @@ _Avoid_: Name status, validity
 **Suggestion**:
 A close-spelling **Checklist** name offered for an input that matched nothing; never applied without the user's confirmation.
 _Avoid_: Auto-correction, fuzzy match
+
+### Fauna do Brasil names
+
+**Fauna do Brasil**:
+The Catálogo Taxonômico da Fauna do Brasil, the official checklist of the animals of Brazil; the authority the `faunaBR` skill validates names against. **Homonym**, **Match type**, **Taxonomic status** and **Suggestion** apply to it as they do to **Flora e Funga do Brasil**.
+_Avoid_: CTFB in prose, lista da fauna
+
+**Interpolated subgenus**:
+A subgenus written in parentheses between genus and epithet (e.g. *Aedes (Stegomyia) aegypti*); it is not part of the name being matched.
+
+**Synonym chain**:
+A synonym whose accepted name is reached only through other synonyms.
+
+**Multiple accepted names**:
+A synonym that leads to more than one accepted name; its **Match type** is `ambiguous`.

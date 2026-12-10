@@ -16,6 +16,7 @@ npx skills add https://github.com/edalcin/biodiversityDataSkills --skill DataPro
 npx skills add https://github.com/edalcin/biodiversityDataSkills --skill iczn
 npx skills add https://github.com/edalcin/biodiversityDataSkills --skill ipt
 npx skills add https://github.com/edalcin/biodiversityDataSkills --skill flora-funga-br
+npx skills add https://github.com/edalcin/biodiversityDataSkills --skill fauna-br
 ```
 
 Or install every skill in the repo at once:
@@ -38,6 +39,7 @@ Each skill has its own Python dependencies — see that skill's **Setup** sectio
 | [iczn](./iczn/) | Reference knowledge for the [International Code of Zoological Nomenclature](https://code.iczn.org/) — availability, priority, homonymy, typification, ZooBank/electronic publication, and a name/taxon/act data model for taxonomic databases | none (pure reference) |
 | [ipt](./ipt/) | Check, report and fix the health of [GBIF IPT](https://github.com/gbif/ipt) instances and their published resources — endpoints, administration, publishing, versions, and all gbif/ipt issues distilled into troubleshooting tables | none (Python stdlib) |
 | [floraFungaBR](./floraFungaBR/) | Validate plant, alga and fungus names against the official [Flora e Funga do Brasil](https://floradobrasil.jbrj.gov.br/) checklist (accepted vs synonym, close spellings), fetch distribution/endemism/domains, list species of a family or genus with filters, and annotate whole CSV/XLSX name lists | none (Python stdlib; `openpyxl` optional for .xlsx) |
+| [faunaBR](./faunaBR/) | Validate animal names against the official [Catálogo Taxonômico da Fauna do Brasil](http://fauna.jbrj.gov.br/) checklist (accepted vs synonym, close spellings), fetch distribution/endemism/domains/hosts, list species of a family or genus with filters, and annotate whole CSV/XLSX name lists | none (Python stdlib; `openpyxl` optional for .xlsx) |
 
 ## Skills Interoperability
 
@@ -61,6 +63,8 @@ The two skills complement each other. Darwin Core defines **what fields** a biod
 | Validate a DwC-A downloaded from an IPT `archive.do` URL | ipt + darwin-core (`validate.py`) |
 | Check whether a Brazilian plant/fungus name is accepted or a synonym, and where it occurs | floraFungaBR (`flora_br.py name`) |
 | Validate the `scientificName` column of a spreadsheet against the Flora e Funga do Brasil | biohousekeeper + floraFungaBR (`flora_br.py validate`) |
+| Check whether a Brazilian animal name is accepted or a synonym, and where it occurs | faunaBR (`fauna_br.py name`) |
+| Validate the `scientificName` column of a spreadsheet against the Fauna do Brasil | biohousekeeper + faunaBR (`fauna_br.py validate`) |
 
 ---
 
@@ -585,6 +589,46 @@ Each result carries a `matchType` (`exact`, `ambiguous`, `outside_checklist`, `s
 | `references/output.md` | JSON fields, `fb_*` batch columns, status/value translation (API, Darwin Core, Portuguese) |
 | `references/matching.md` | Normalisation, authorship, homonyms, synonyms, fallbacks and suggestions |
 | `references/api.md` | Endpoints, speeds and quirks of the web service |
+| `evals/evals.json` | 11 eval cases (skill-creator format) |
+
+---
+
+## faunaBR
+
+The animal counterpart of `floraFungaBR`: answers questions about the fauna of Brazil through the public web service of the Catálogo Taxonômico da Fauna do Brasil (`https://fauna.jbrj.gov.br/rest/`, hosted by the Jardim Botânico do Rio de Janeiro). It validates scientific names, follows synonyms to their accepted names, suggests close spellings, and returns distribution by state, endemism, continental and marine domains, environment, life form, habitat, vernacular names, hosts and symbionts. It uses the web service only.
+
+### Setup
+
+Python 3.9+, standard library only. Reading or writing `.xlsx` needs `openpyxl`:
+
+```bash
+pip install -r faunaBR/requirements.txt
+```
+
+### Script
+
+```bash
+# One name: status, accepted name, distribution, hosts, vernacular names...
+python faunaBR/scripts/fauna_br.py name "Panthera onca"
+python faunaBR/scripts/fauna_br.py name "Simulium lutzianum Pinto, 1932" --format table
+
+# Batch: writes lista_faunaBR.csv with appended fn_* columns
+python faunaBR/scripts/fauna_br.py validate lista.csv [--column nome] [--full] [-o out.csv]
+
+# Species of a family or genus, with filters
+python faunaBR/scripts/fauna_br.py family Felidae --uf PR
+python faunaBR/scripts/fauna_br.py family Pomacentridae --environment marinho --marine-domain sudeste
+```
+
+Each result carries a `matchType` (`exact`, `ambiguous`, `suggestion`, `not_found`), a `taxonomicStatus` (`accepted`, `synonym`) and `warnings` (`subgenus_differs`, `author_mismatch`, `homonyms_converge`, `synonym_chain`, `multiple_accepted`, `accepted_unresolved`, `open_nomenclature`). Suggestions are never applied automatically. Exit codes: `0` done, `1` web service unavailable, `2` usage/input error.
+
+### Reference files
+
+| File | Content |
+|---|---|
+| `references/output.md` | JSON fields, `fn_*` batch columns, value translation |
+| `references/matching.md` | Subgenus, authorship, homonyms, synonyms and suggestions |
+| `references/api.md` | Views, speeds, quirks, and the filters that overload the service |
 | `evals/evals.json` | 11 eval cases (skill-creator format) |
 
 ---

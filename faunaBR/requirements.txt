@@ -1,0 +1,2 @@
+# Optional: only needed to read/write .xlsx in `fauna_br.py validate`
+openpyxl>=3.1

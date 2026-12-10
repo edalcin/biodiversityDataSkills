@@ -109,4 +109,4 @@ when asked.
 - `darwin-core` — mapping the `fn_*` columns into a DwC-A Taxon or Occurrence
   file.
 - `iczn` — availability, priority, homonymy and authorship of animal names.
-- `flora-funga-br` — the same service for plants, algae and fungi.
+- `flora-funga-br` — the equivalent skill for plants, algae and fungi.

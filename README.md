@@ -43,7 +43,7 @@ Each skill has its own Python dependencies — see that skill's **Setup** sectio
 
 ## Skills Interoperability
 
-The two skills complement each other. Darwin Core defines **what fields** a biodiversity dataset uses; SKOS defines the **controlled vocabularies** (the valid values) for those fields as Linked Data.
+The skills complement each other. Darwin Core defines **what fields** a biodiversity dataset uses; SKOS defines the **controlled vocabularies** (the valid values) for those fields as Linked Data.
 
 | Use case | Skills |
 |---|---|
@@ -595,7 +595,7 @@ Each result carries a `matchType` (`exact`, `ambiguous`, `outside_checklist`, `s
 
 ## faunaBR
 
-The animal counterpart of `floraFungaBR`: answers questions about the fauna of Brazil through the public web service of the Catálogo Taxonômico da Fauna do Brasil (`https://fauna.jbrj.gov.br/rest/`, hosted by the Jardim Botânico do Rio de Janeiro). It validates scientific names, follows synonyms to their accepted names, suggests close spellings, and returns distribution by state, endemism, continental and marine domains, environment, life form, habitat, vernacular names, hosts and symbionts. It uses the web service only.
+The animal counterpart of `floraFungaBR`: answers questions about the fauna of Brazil through the public web service of the Catálogo Taxonômico da Fauna do Brasil (`https://fauna.jbrj.gov.br/rest/`, hosted by the Jardim Botânico do Rio de Janeiro). It validates scientific names, follows synonyms to their accepted names, suggests close spellings, and returns distribution by state, endemism, continental and marine domains, environment, life form, habitat, vernacular names, hosts and symbionts. It uses the web service only — no local copy of the checklist. Skill page: [skills.sh/edalcin/biodiversitydataskills/fauna-br](https://www.skills.sh/edalcin/biodiversitydataskills/fauna-br).
 
 ### Setup
 

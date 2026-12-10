@@ -31,8 +31,8 @@ skill answers through its public web service only — every fact comes from a
 live call made by `scripts/flora_br.py`. Answer from the script's output, never
 from memory: names, statuses and distributions change with each revision.
 
-Scope: plants, algae and fungi of Brazil. Animals belong to other sources (the
-`iczn` skill covers zoological nomenclature). The service holds no threat
+Scope: plants, algae and fungi of Brazil. Animals belong to the
+`fauna-br` skill (and zoological nomenclature to `iczn`). The service holds no threat
 status (CNCFlora) and no herbarium lookup; say so when asked.
 
 ## Steps
@@ -104,3 +104,4 @@ status (CNCFlora) and no herbarium lookup; say so when asked.
   with other data or the columns are not Darwin Core; then run `validate`.
 - `darwin-core` — mapping the `fb_*` columns into a DwC-A Taxon or Occurrence
   file.
+- `fauna-br` — the equivalent skill for animals.
